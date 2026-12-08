@@ -10,7 +10,7 @@ export function middleware(request: NextRequest) {
 
   // Sottosito Artemis (copia di ecos-europe.com/artemis): URL identici
   // all'originale, nessun prefisso lingua, layout proprio in app/artemis.
-  if (pathname === "/artemis" || pathname.startsWith("/artemis/")) {
+  if (/^\/(artemis|sphere|same|msds)(\/|$)/.test(pathname)) {
     return NextResponse.next();
   }
 

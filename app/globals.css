@@ -59,3 +59,14 @@ body {
 .prose-body p + p {
   margin-top: 0.85em;
 }
+
+/* Contenuti importati dal vecchio sito WordPress */
+.legacy-content { font-size: 1rem; line-height: 1.75; color: #3a3f55; }
+.legacy-content p { margin: 0 0 1.1em; }
+.legacy-content h1, .legacy-content h2, .legacy-content h3, .legacy-content h4 { font-family: var(--font-display, inherit); color: #1f2a56; margin: 1.6em 0 0.6em; line-height: 1.25; }
+.legacy-content h2 { font-size: 1.6rem; } .legacy-content h3 { font-size: 1.3rem; }
+.legacy-content ul, .legacy-content ol { margin: 0 0 1.1em 1.4em; } .legacy-content ul { list-style: disc; } .legacy-content ol { list-style: decimal; }
+.legacy-content a { color: #1f2a56; text-decoration: underline; }
+.legacy-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1em 0; }
+.legacy-content iframe, .legacy-content video { max-width: 100%; }
+.legacy-content table { width: 100%; border-collapse: collapse; margin: 1em 0; } .legacy-content td, .legacy-content th { border: 1px solid #e2e4ec; padding: 6px 10px; }

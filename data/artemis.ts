@@ -4,7 +4,13 @@
 // quando sarà disponibile il backup della cartella wp-content/uploads.
 
 const OLD = "https://ecos-europe.com/artemis/wp-content/uploads";
-export const img = (path: string) => `${OLD}/${path}`;
+// Con NEXT_PUBLIC_MEDIA_BASE (Vercel Blob) le immagini vengono dal nuovo spazio
+// (cartella artemis/, originali senza suffisso -NNNxNNN); altrimenti dal vecchio server.
+export const img = (path: string) => {
+  const base = process.env.NEXT_PUBLIC_MEDIA_BASE;
+  if (!base) return `${OLD}/${path}`;
+  return `${base.replace(/\/$/, "")}/artemis/${path.replace(/-\d+x\d+(?=\.[a-z0-9]+$)/i, "")}`;
+};
 
 export const artemisNav = [
   { label: "Home", href: "/artemis" },
