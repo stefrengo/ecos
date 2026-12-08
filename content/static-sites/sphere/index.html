@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home Page | SPHERE</title><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Muli:300,300i,400,400i,600,600i,700,700i,900,900i%7CPlayfair+Display:400,400i,700,700i&display=swap"><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"><link rel="stylesheet" href="/_legacy/sphere/css/ope-style.css"><link rel="stylesheet" href="/_legacy/sphere/css/ope-common.css"><link rel="stylesheet" href="/_legacy/sphere/css/ope-sections.css"><link rel="stylesheet" href="/_legacy/sphere/css/panels-front.css"><link rel="stylesheet" href="/_legacy/sphere/css/ope-animate.css"><style>
 body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
-.sph-nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
-.sph-nav.inner{position:absolute}
+.sph-nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+.sph-nav.solid{background:rgba(20,40,70,.96);padding:8px 40px;box-shadow:0 2px 10px rgba(0,0,0,.2)}.sph-nav a{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .sph-nav img.logo{height:56px;width:auto}
 .sph-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;flex-wrap:wrap}
 .sph-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
@@ -25,13 +25,13 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 .sph-list article{margin-bottom:34px;border-bottom:1px solid #eee;padding-bottom:20px}
 .sph-list h2 a{color:#222;text-decoration:none}
 @media(max-width:800px){.sph-nav{flex-direction:column;gap:10px;padding:10px}.sph-hero h1{font-size:34px}.sph-foot .in{grid-template-columns:1fr}}
-</style></head><body class="wp-theme-one-page-express page home"><div class="sph-hero"><div class="sph-nav"><a href="/sphere/"><img class="logo" src="{{MEDIA}}/sphere/2019/03/SPHERE-logo.png" alt="SPHERE"></a><ul><li><a href="/sphere/">Home</a></li><li><a href="/sphere/erasmus-project/">Project</a></li><li><a href="/sphere/the-partnership/">Network</a></li><li><a href="/sphere/best-practices/">Best practices</a></li><li><a href="/sphere/meeting-and-events/">Meetings &amp; events</a></li><li><a href="/sphere/intellectual-outputs/">Outputs</a></li><li><a href="/sphere/blog/">News</a></li></ul></div><h1>PROJECT SPHERE</h1><p>Sport Healing Rehabilitation</p><div class="sph-btns"><a class="b1" href="/sphere/erasmus-project/">Project</a><a class="b2" href="/sphere/the-partnership/">Network</a></div></div><div class="sph-page home page-content"><div class="gridContainer content"><div  id="the-project-1" style="background-color: rgb(255, 255, 255);" data-label="The Project" data-id="about-big-images-section" data-category="about" class="about-big-images-section">
+</style><script>addEventListener('scroll',function(){var n=document.querySelector('.sph-nav');if(n)n.classList.toggle('solid',scrollY>40)})</script></head><body class="wp-theme-one-page-express page home"><div class="sph-hero"><div class="sph-nav"><a href="/sphere/"><img class="logo" src="{{MEDIA}}/sphere/2019/03/SPHERE-logo.png" alt="SPHERE"></a><ul><li><a href="/sphere/">Home</a></li><li><a href="/sphere/erasmus-project/">Project</a></li><li><a href="/sphere/the-partnership/">Network</a></li><li><a href="/sphere/intellectual-outputs/best-practices/">Best practices</a></li><li><a href="/sphere/meeting-and-events/">Meetings &amp; events</a></li><li><a href="/sphere/intellectual-outputs/">Outputs</a></li><li><a href="/sphere/blog/">News</a></li></ul></div><h1>PROJECT SPHERE</h1><p>Sport Healing Rehabilitation</p><div class="sph-btns"><a class="b1" href="/sphere/erasmus-project/">Project</a><a class="b2" href="/sphere/the-partnership/">Network</a></div></div><div class="sph-page home page-content"><div class="gridContainer content"><div  id="the-project-1" style="background-color: rgb(255, 255, 255);" data-label="The Project" data-id="about-big-images-section" data-category="about" class="about-big-images-section">
 <div  class="gridContainer">
 <div  class="about-big-images-textrow">
 <div  class="about-big-images-textcol dynamic-color" data-type="column"> <img  class="custom-image" src="{{MEDIA}}/sphere/2019/02/eu_flag_co_funded_pos_rgb_right.jpg">
 <h3  class="">THE PROJECT</h3>
 <p  class="">The projects aims to define and validate a sport scientific protocol improved by psychiatrists, academic researchers and sport professionals. The protocol will allow to identify the most suitable sport for psychiatric patients with different diagnoses and backgrounds in order to improve their psychophysical well-being.</p>
- <a  class="button blue big" href="/sphere/erasmus-project" target="_self">DISCOVER MORE</a>
+ <a  class="button blue big" href="/sphere/erasmus-project/" target="_self">DISCOVER MORE</a>
 
 </div>
 </div>
@@ -80,7 +80,7 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 <div  class="cta-blue-textcol dynamic-color">
 <h2  class="cta-blue-text"><span  style="font-weight: 600;">Answer the Questions</span></h2>
 </div>
-<div  class="cta-blue-btncol"> <a  class="button big yellow dark-text" href="/sphere/the-survey" target="_self"> SPHERE SURVEY </a></div>
+<div  class="cta-blue-btncol"> <a  class="button big yellow dark-text" href="/sphere/the-survey/" target="_self"> SPHERE SURVEY </a></div>
 </div>
 </div>
 </div><div  id="our-network" style="background-color: #ffffff;" data-label="Our Network" data-id="content-image-left" data-category="content" class="content-left-image-section">
@@ -90,12 +90,12 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 <div  class="content-left-image-textcol dynamic-color" data-type="column">
 <h2  class="" data-gramm="false">Our Network</h2>
 <p  class="large_text" data-gramm="false">SPHERE is a collaborative partnership co-funded by the Erasmus+ Programme of the European Union, composed by clubs and entities coming from all part of Europe. The Project is led by ECOS Europe.</p>
- <a  class="button blue" href="/sphere/the-partnership" target="_self"> THE PARTNERSHIP </a>
+ <a  class="button blue" href="/sphere/the-partnership/" target="_self"> THE PARTNERSHIP </a>
 
 </div>
 </div>
 </div>
-</div><div  data-label="ECOS" data-id="content-image-right" data-category="content" class="content-right-image-section content-image-right" id="ecos" style="background-color: rgb(246, 246, 246);"> <div  class="gridContainer"> <div  class="content-right-image-gridcol"> <div  class="content-right-image-textcol dynamic-color" data-type="column"> <h2  class="">European Culture and Sport Organization</h2> <p  class="large_text"> ECOS Europe is a network of experts established to foster social, economic and sustainable development through Sport and CultureECOS Europe is a network of experts established to foster social, economic and sustainable development through Sport and Culture </p> <a  class="button blue" href="/sphere/www.ecos-europe.com" target="_self"> Visit ECOS Europe Website </a> </div> <div  class="content-right-image-imgcol" data-type="column"> <img  src="{{MEDIA}}/sphere/2019/02/Ecos.png" class=""> </div> </div> </div> </div><div  data-label="Basis" data-id="portfolio-full-section" data-category="portfolio" id="basis" class="portfolio-full-section" style="background-color: rgb(246, 246, 246);">
+</div><div  data-label="ECOS" data-id="content-image-right" data-category="content" class="content-right-image-section content-image-right" id="ecos" style="background-color: rgb(246, 246, 246);"> <div  class="gridContainer"> <div  class="content-right-image-gridcol"> <div  class="content-right-image-textcol dynamic-color" data-type="column"> <h2  class="">European Culture and Sport Organization</h2> <p  class="large_text"> ECOS Europe is a network of experts established to foster social, economic and sustainable development through Sport and CultureECOS Europe is a network of experts established to foster social, economic and sustainable development through Sport and Culture </p> <a  class="button blue" href="https://www.ecos-europe.com" target="_self"> Visit ECOS Europe Website </a> </div> <div  class="content-right-image-imgcol" data-type="column"> <img  src="{{MEDIA}}/sphere/2019/02/Ecos.png" class=""> </div> </div> </div> </div><div  data-label="Basis" data-id="portfolio-full-section" data-category="portfolio" id="basis" class="portfolio-full-section" style="background-color: rgb(246, 246, 246);">
 <div  class="portfolio-full-section" data-type="row">
 <div  class="portfolio-full-projectco cp4cols cp4cols-tablet">
 <div  class="contentswap-effect ContentSwap103" hover-fx="ContentSwap103" id="ContentSwap103">
@@ -104,7 +104,7 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 <div  class="swap-inner" style="opacity: 1; display: block;">
 <div  class="ContentSwap103-center">
 <h4  class="protfolio-full-itemtitle">The Background</h4>
-<a  class="button yellow" href="/sphere/the-background" target="_self">The basis for SPHERE</a>
+<a  class="button yellow" href="/sphere/the-background/" target="_self">The basis for SPHERE</a>
 
 </div>
 </div>
@@ -117,7 +117,7 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 <div  class="swap-inner" style="opacity: 1; display: block;">
 <div  class="ContentSwap103-center">
 <h4  class="protfolio-full-itemtitle">The Description</h4>
-<a  class="button yellow" href="/sphere/project-description" target="_self">What is SPHERE</a>
+<a  class="button yellow" href="/sphere/project-description/" target="_self">What is SPHERE</a>
 
 </div>
 </div>
@@ -130,7 +130,7 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 <div  class="swap-inner" style="opacity: 1; display: block;">
 <div  class="ContentSwap103-center">
 <h4  class="protfolio-full-itemtitle">Meetings and Events</h4>
-<a  class="button yellow" href="/sphere/meeting-and-events" target="_self">SPHERE Events</a>
+<a  class="button yellow" href="/sphere/meeting-and-events/" target="_self">SPHERE Events</a>
 
 </div>
 </div>
@@ -240,7 +240,7 @@ body{font-family:Muli,sans-serif;color:#6b7c93;margin:0}
 
 </div>
 </div>
-</div><div  id="motto" data-label="Motto" data-id="numbers-section" data-category="numbers" data-bg="transparent" class="numbers-section" data-parallax-depth="20" style="background-image: url(&quot;{{MEDIA}}/sphere/2019/02/Sphere_00.jpg); background-size: auto 712px; background-position: center top 76.50560022975301%; background-repeat: no-repeat no-repeat;">
+</div><div  id="motto" data-label="Motto" data-id="numbers-section" data-category="numbers" data-bg="transparent" class="numbers-section" data-parallax-depth="20" style="background-image: url(&quot;{{MEDIA}}/sphere/2019/02/Sphere_00.jpg&quot;); background-size: auto 712px; background-position: center top 76.50560022975301%; background-repeat: no-repeat no-repeat;">
 <div  class="gridContainer dynamic-color">
 <div  class="numbers-itemcol">
 <h2  class="numbers-numbertext">Promoting</h2>

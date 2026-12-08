@@ -17,6 +17,14 @@ function media(text, site) {
   });
 }
 
+// Barra comune ECOS: stessa su tutti i sottositi, con link al sito principale
+// e agli altri progetti. Sposta verso il basso gli elementi fissi dell'header.
+function ecosBar(site) {
+  const items = [["artemis", "Artemis", "/artemis/"], ["same", "SAME", "/same/"], ["msds", "MSDS", "/msds/"], ["sphere", "SPHERE", "/sphere/"], ["happy", "HAPPY", "https://ecos-europe.com/happy/"]];
+  const links = items.map(([k, l, u]) => `<a href="${u}"${k === site ? ' class="on" aria-current="page"' : ""}${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("");
+  return `<style>#ecos-bar{position:fixed;top:0;left:0;right:0;height:36px;z-index:2147483000;background:#0F2A47;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:600 13px/1 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;box-sizing:border-box}#ecos-bar a{color:#fff;text-decoration:none;opacity:.8;margin-left:16px;white-space:nowrap}#ecos-bar a:hover,#ecos-bar a.on{opacity:1}#ecos-bar a.on{border-bottom:2px solid #fff;padding-bottom:2px}#ecos-bar .home{margin:0;opacity:1;font-weight:700}#ecos-bar nav{display:flex;overflow:auto}html body{padding-top:36px!important}@media(max-width:560px){#ecos-bar .home span{display:none}#ecos-bar a{margin-left:11px}}</style><div id="ecos-bar"><a class="home" href="https://www.ecos-europe.com/">&larr; <span>ECOS Europe</span></a><nav aria-label="Progetti ECOS">${links}</nav></div><script>(function(){function go(){["top-header","main-header"].forEach(function(i){var e=document.getElementById(i);if(e&&!e.dataset.eb){e.dataset.eb=1;e.style.setProperty("top",((parseFloat(getComputedStyle(e).top)||0)+36)+"px","important")}});var n=document.querySelector(".sph-nav");if(n&&!n.dataset.eb){n.dataset.eb=1;n.style.setProperty("top","36px","important")}}if(document.readyState!=="loading")setTimeout(go,50);else addEventListener("DOMContentLoaded",function(){setTimeout(go,50)});addEventListener("load",go)})()</script>`;
+}
+
 function fixCss(css, site) {
   css = css
     .replace(/(?:https?:)?\/\/(?:www\.)?ecos-europe\.com\/(?:artemis|same|msds|sphere)\/wp-content\/themes\/Divi\//g, "/_legacy/divi/")
@@ -59,7 +67,7 @@ if (existsSync(SRC)) {
         } else if (e.endsWith(".html")) {
           const o = join(OUT, site, r);
           mkdirSync(dirname(o), { recursive: true });
-          writeFileSync(o, media(readFileSync(p, "utf8"), site));
+          writeFileSync(o, media(readFileSync(p, "utf8"), site).replace(/<body([^>]*)>/i, (m) => m + ecosBar(site)));
         }
       }
     };
