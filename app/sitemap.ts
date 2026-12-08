@@ -11,6 +11,11 @@ const routes = [
   "/comitato-scientifico",
   "/news",
   "/contatti",
+  "/artemis",
+  "/artemis/about-artemis",
+  "/artemis/partnership",
+  "/artemis/deliverables",
+  "/artemis/news",
   "/privacy",
   "/cookie-policy",
 ];

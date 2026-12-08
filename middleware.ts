@@ -8,6 +8,12 @@ import { defaultLocale, locales } from "@/lib/i18n";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Sottosito Artemis (copia di ecos-europe.com/artemis): URL identici
+  // all'originale, nessun prefisso lingua, layout proprio in app/artemis.
+  if (pathname === "/artemis" || pathname.startsWith("/artemis/")) {
+    return NextResponse.next();
+  }
+
   const hasLocalePrefix = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
   );
