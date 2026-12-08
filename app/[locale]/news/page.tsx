@@ -74,15 +74,6 @@ export default function NewsPage() {
               </div>
             )}
           </div>
-
-          <div className="mt-12">
-            <Link
-              href="/news/archivio"
-              className="inline-flex items-center rounded-full border border-navy-dark/30 px-6 py-3 text-[15px] font-semibold text-navy-dark hover:border-navy-dark"
-            >
-              Archivio news (2017–2026) →
-            </Link>
-          </div>
         </Container>
       </section>
     </>
