@@ -1,7 +1,30 @@
 /** @type {import('next').NextConfig} */
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+
+// Sottositi copiati fedelmente (Artemis, SAME, MSDS, Sphere): pagine HTML statiche
+// generate da scripts/build-legacy.mjs in public/_legacy, esposte agli URL originali.
+function legacyRewrites() {
+  const root = "content/static-sites";
+  if (!existsSync(root)) return [];
+  const out = [];
+  for (const site of readdirSync(root)) {
+    const f = `${root}/${site}/_routes.json`;
+    if (!existsSync(f)) continue;
+    for (const route of JSON.parse(readFileSync(f, "utf8"))) {
+      const rel = route.replace(new RegExp(`^/${site}/?`), "").replace(/\/$/, "") || "index";
+      const source = route.replace(/\/$/, "") || "/";
+      out.push({ source, destination: `/_legacy/${site}/${rel}.html` });
+    }
+  }
+  return out;
+}
+
 const nextConfig = {
   reactStrictMode: true,
   distDir: process.env.ECOS_BUILD_VERIFY || ".next",
+  async rewrites() {
+    return { beforeFiles: legacyRewrites() };
+  },
   async redirects() {
     // Pagine rimosse con la ristrutturazione secondo i documenti di Valerio.
     // Non permanenti (301) finché la struttura non è confermata.

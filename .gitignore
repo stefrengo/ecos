@@ -16,3 +16,5 @@ yarn-error.log*
 .vercel
 .env*
 media-upload/
+public/_legacy/*/
+!public/_legacy/divi/
