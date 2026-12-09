@@ -8,29 +8,60 @@ import Icon from "@/components/Icon";
 import NewsCard from "@/components/NewsCard";
 import { CategoryBadge, TagPill, formatDate } from "@/components/NewsMeta";
 import { getAllNews, getNewsBySlug, getRelatedNews } from "@/lib/news";
+import { getPost } from "@/lib/cms";
+import BlockRenderer from "@/components/cms/BlockRenderer";
 import { getCategory } from "@/data/newsCategories";
 
 export function generateStaticParams() {
   return getAllNews().map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({
+export const revalidate = 60;
+
+export async function generateMetadata({
   params,
 }: {
   params: { slug: string };
-}): Metadata {
+}): Promise<Metadata> {
   const post = getNewsBySlug(params.slug);
-  if (!post) return {};
-  return { title: post.title, description: post.excerpt };
+  if (post) return { title: post.title, description: post.excerpt };
+  const db = await getPost(params.slug);
+  return db ? { title: db.title, description: db.excerpt ?? undefined } : {};
 }
 
-export default function NewsDetailPage({
+export default async function NewsDetailPage({
   params,
 }: {
   params: { slug: string };
 }) {
   const post = getNewsBySlug(params.slug);
-  if (!post) notFound();
+  if (!post) {
+    // Non è un file Markdown: cerca tra le news inserite dall'area admin.
+    const db = await getPost(params.slug);
+    if (!db) notFound();
+    return (
+      <>
+        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "News", href: "/news" }, { label: db.title }]} />
+        <Container className="max-w-3xl py-16 sm:py-20">
+          <div className="flex flex-wrap items-center gap-3">
+            <CategoryBadge categorySlug={db.category ?? "generale"} />
+            <span className="text-sm text-ink-soft">{formatDate((db.published_at ?? db.created_at).slice(0, 10))}</span>
+          </div>
+          <h1 className="mt-4 font-display text-3xl text-ink sm:text-4xl">{db.title}</h1>
+          {db.cover_url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={db.cover_url} alt="" className="mt-8 aspect-[16/9] w-full rounded-xl2 border border-line object-cover" />
+          )}
+          <div className="mt-10"><BlockRenderer blocks={db.content} /></div>
+          {db.tags.length > 0 && (
+            <div className="mt-10 flex flex-wrap gap-2 border-t border-line pt-8">
+              {db.tags.map((tag) => (<TagPill key={tag} tag={tag} />))}
+            </div>
+          )}
+        </Container>
+      </>
+    );
+  }
 
   const related = getRelatedNews(post);
   const category = getCategory(post.category);

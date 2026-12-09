@@ -72,12 +72,14 @@ const quadrantsByLocale: Record<Locale, NavChild[]> = {
 const mainNavByLocale: Record<Locale, NavItem[]> = {
   it: [
     ...quadrantsByLocale.it.map(({ label, href }) => ({ label, href })),
+    { label: "Progetti", href: "/progetti" },
     { label: "News", href: "/news" },
     { label: "Chi siamo", href: "/chi-siamo" },
     { label: "Contatti", href: "/contatti" },
   ],
   en: [
     ...quadrantsByLocale.en.map(({ label, href }) => ({ label, href })),
+    { label: "Projects", href: "/progetti" },
     { label: "News", href: "/news" },
     { label: "About us", href: "/chi-siamo" },
     { label: "Contact", href: "/contatti" },
@@ -100,6 +102,7 @@ const footerLinksByLocale: Record<
       { label: "Chi siamo", href: "/chi-siamo" },
       { label: "Reti internazionali", href: "/chi-siamo#reti" },
       { label: "Comitato scientifico", href: "/comitato-scientifico" },
+      { label: "Progetti", href: "/progetti" },
       { label: "News", href: "/news" },
       { label: "Area riservata", href: "/area-riservata" },
     ],
@@ -115,6 +118,7 @@ const footerLinksByLocale: Record<
       { label: "About us", href: "/chi-siamo" },
       { label: "International networks", href: "/chi-siamo#reti" },
       { label: "Scientific committee", href: "/comitato-scientifico" },
+      { label: "Projects", href: "/progetti" },
       { label: "News", href: "/news" },
       { label: "Members' area", href: "/area-riservata" },
     ],

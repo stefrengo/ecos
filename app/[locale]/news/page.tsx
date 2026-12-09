@@ -5,7 +5,8 @@ import Hero from "@/components/Hero";
 import Breadcrumb from "@/components/Breadcrumb";
 import EmptyState from "@/components/EmptyState";
 import NewsCard from "@/components/NewsCard";
-import { getAllNews, getAllTags } from "@/lib/news";
+import { getAllTags } from "@/lib/news";
+import { getMergedNews } from "@/lib/cmsNews";
 import { newsCategories, toneClasses } from "@/data/newsCategories";
 
 export const metadata: Metadata = {
@@ -13,8 +14,10 @@ export const metadata: Metadata = {
   description: "Aggiornamenti, eventi e novità dal mondo ECOS.",
 };
 
-export default function NewsPage() {
-  const news = getAllNews();
+export const revalidate = 60;
+
+export default async function NewsPage() {
+  const news = await getMergedNews();
   const tags = getAllTags().slice(0, 12);
   const categoriesInUse = newsCategories.filter((cat) =>
     news.some((post) => post.category === cat.slug)

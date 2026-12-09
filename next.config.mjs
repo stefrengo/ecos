@@ -30,8 +30,6 @@ const nextConfig = {
     // Non permanenti (301) finché la struttura non è confermata.
     const map = [
       ["/erasmus", "/formazione-mobilita-europea"],
-      ["/progetti/:slug*", "/cooperation-partnership"],
-      ["/progetti", "/cooperation-partnership"],
       ["/network", "/chi-siamo#reti"],
       ["/partnership", "/contatti"],
       ["/eventi", "/news"],
@@ -54,6 +52,11 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "images.pexels.com",
+      },
+      {
+        // Immagini caricate dall'area admin (Supabase Storage)
+        protocol: "https",
+        hostname: "*.supabase.co",
       },
     ],
   },
