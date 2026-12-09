@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { asBlocks, slugify, type Block } from "@/lib/blocks";
+import { asBlocks, blocksToText, slugify, type Block } from "@/lib/blocks";
+import SocialBox from "./SocialBox";
 import { saveRow, deleteRow } from "@/lib/adminSave";
 import BlockEditor from "./BlockEditor";
 import EditorLayout from "./EditorLayout";
@@ -46,7 +47,10 @@ export default function PageEditor({ initial, isAdmin }: { initial: PageRow | nu
 
   return (
     <EditorLayout heading={id ? "Modifica pagina" : "Aggiungi pagina"} backHref="/admin/pages" backLabel="Tutte le pagine" notice={notice} dirty={dirty}
-      side={<PublishBox status={status} saving={saving} isNew={!id} canDelete={isAdmin} onSave={save} onDelete={del} viewHref={`/${slug}`} />}>
+      side={<>
+        <PublishBox status={status} saving={saving} isNew={!id} canDelete={isAdmin} onSave={save} onDelete={del} viewHref={`/${slug}`} />
+        {id && <SocialBox kind="pagina" title={title} excerpt="" path={`/${slug}`} published={status === "published" && !dirty} cover={(blocks.find((b) => b.type === "image") as { url?: string } | undefined)?.url ?? null} plainText={blocksToText(blocks)} />}
+      </>}>
       <Input aria-label="Titolo" placeholder="Aggiungi il titolo" value={title} className="!py-3 font-display !text-3xl"
         onChange={(e) => { setTitle(e.target.value); setDirty(true); if (!slugTouched) setSlug(slugify(e.target.value)); }} />
       <div className="flex items-center gap-2 text-[13px] text-ink-soft">

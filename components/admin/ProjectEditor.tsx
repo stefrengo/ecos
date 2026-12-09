@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { asBlocks, slugify, type Block } from "@/lib/blocks";
+import { asBlocks, blocksToText, slugify, type Block } from "@/lib/blocks";
+import SocialBox from "./SocialBox";
 import { saveRow, deleteRow } from "@/lib/adminSave";
 import BlockEditor from "./BlockEditor";
 import EditorLayout from "./EditorLayout";
@@ -77,6 +78,7 @@ export default function ProjectEditor({ initial, isAdmin }: { initial: ProjectRo
     <EditorLayout heading={id ? "Modifica progetto" : "Aggiungi progetto"} backHref="/admin/projects" backLabel="Tutti i progetti" notice={notice} dirty={dirty}
       side={<>
         <PublishBox status={status} saving={saving} isNew={!id} canDelete={isAdmin} onSave={save} onDelete={del} viewHref={`/progetti/${f.slug}`} />
+        {id && <SocialBox kind="progetto" title={f.title} excerpt={f.summary} path={`/progetti/${f.slug}`} published={status === "published" && !dirty} cover={cover} plainText={blocksToText(blocks)} />}
         <Box title="Dati in evidenza">
           <Field label="Stato del progetto">
             <Select value={f.project_status} onChange={(e) => set("project_status", e.target.value)}>

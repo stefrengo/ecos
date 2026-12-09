@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { asBlocks, slugify, type Block } from "@/lib/blocks";
+import { asBlocks, blocksToText, slugify, type Block } from "@/lib/blocks";
+import SocialBox from "./SocialBox";
 import { newsCategories } from "@/data/newsCategories";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { saveRow, deleteRow } from "@/lib/adminSave";
@@ -67,6 +68,7 @@ export default function PostEditor({ initial, isAdmin }: { initial: PostRow | nu
       side={<>
         <PublishBox status={status} saving={saving} isNew={!id} canDelete={isAdmin} onSave={save} onDelete={del} viewHref={`/news/${slug}`}
           extra={<Field label="Data di pubblicazione"><Input type="datetime-local" value={publishedAt} onChange={(e) => touch(setPublishedAt)(e.target.value)} /></Field>} />
+        {id && <SocialBox kind="news" title={title} excerpt={excerpt} path={`/news/${slug}`} published={status === "published" && !dirty} cover={cover} plainText={blocksToText(blocks)} />}
         <Box title="Categoria">
           <Select aria-label="Categoria" value={category} onChange={(e) => touch(setCategory)(e.target.value)}>
             {newsCategories.map((c) => <option key={c.slug} value={c.slug}>{c.label}</option>)}
