@@ -12,6 +12,7 @@ const MENU: Item[] = [
   { label: "Pagine", href: "/admin/pages", icon: "▤", sub: [{ label: "Tutte le pagine", href: "/admin/pages" }, { label: "Aggiungi pagina", href: "/admin/pages/new" }] },
   { label: "Progetti", href: "/admin/projects", icon: "◈", sub: [{ label: "Tutti i progetti", href: "/admin/projects" }, { label: "Aggiungi progetto", href: "/admin/projects/new" }] },
   { label: "Media", href: "/admin/media", icon: "▣" },
+  { label: "Linee guida social", href: "/admin/social", icon: "✉", admin: true },
   { label: "Utenti", href: "/admin/users", icon: "☻", admin: true },
   { label: "Il mio profilo", href: "/admin/profile", icon: "⚙" },
 ];
